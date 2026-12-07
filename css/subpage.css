@@ -1,0 +1,69 @@
+.pricegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 22px;
+}
+.pricecard {
+  border: 1px solid #d9e8f4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+}
+.pricehead {
+  background: #087fb6;
+  color: white;
+  padding: 22px;
+}
+.pricehead h3 {
+  margin: 0;
+  font-size: 26px;
+}
+.pricebody {
+  padding: 24px;
+}
+.pricebody dl {
+  margin: 0;
+}
+.pricebody dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e3edf4;
+  padding: 12px 0;
+}
+.pricebody dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+}
+.pricebody dt {
+  font-size: 14px;
+}
+.price {
+  font-size: 32px;
+  font-weight: 900;
+  color: #082653;
+}
+.subhero {
+  min-height: 350px;
+}
+.subhero .hero-inner {
+  padding: 55px 30px;
+}
+.offer {
+  background: #fff0d9;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  color: #082653;
+}
+.fees {
+  max-width: 800px;
+  margin: 25px auto;
+}
+.fees h3 {
+  color: #082653;
+}
+.pricebody p {
+  margin: 8px 0;
+}

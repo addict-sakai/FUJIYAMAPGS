@@ -1,0 +1,47 @@
+.online-panel {
+  background: #082653;
+  color: white;
+  border-radius: 22px;
+  padding: clamp(28px, 6vw, 65px);
+  text-align: center;
+}
+.online-panel h2 {
+  color: white;
+  margin: 12px 0;
+}
+.online-panel p {
+  max-width: 650px;
+  margin: 12px auto 24px;
+  color: #dceeff;
+}
+.online-panel .section-label {
+  color: #8bd8ff;
+}
+.online-soon {
+  display: inline-block;
+  background: #ff9d28;
+  color: #082653;
+  border-radius: 100px;
+  padding: 12px 30px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.online-panel small {
+  display: block;
+  margin-top: 18px;
+  color: #bbd5e9;
+}
+@media (min-width: 781px) {
+  .nav {
+    max-width: 1400px;
+    gap: 12px;
+  }
+  .links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .links a {
+    white-space: nowrap;
+  }
+}
