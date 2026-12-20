@@ -50,7 +50,8 @@ if (cfToggle && cfWrap && cfForm && !cfForm.dataset.cfBound) {
       const res = await fetch(cfForm.action, {
         method: "POST",
         headers: { Accept: "application/json" },
-        body: new FormData(cfForm),
+         // body: new FormData(cfForm),
+        body: new URLSearchParams(new FormData(cfForm)),
       });
       const data = await res.json();
       if (data.success) {
