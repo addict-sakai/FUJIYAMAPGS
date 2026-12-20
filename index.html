@@ -8,7 +8,7 @@
       content="FUJIYAMA PGスクール。富士山の麓でパラグライダー講習と教育タンデム。JHF公認スクール登録予定。"
     />
     <title>FUJIYAMA PG | 富士山の空へ、飛び出そう。</title>
-    <meta name="planned-domain" content="fujiyama.com" />
+    <meta name="planned-domain" content="fujiyamapgs.com" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/price.css" />
   </head>
@@ -255,16 +255,74 @@
           <div class="section-label" style="color: #d7f5ff">CONTACT</div>
           <h2>さあ、空への第一歩を。</h2>
           <p>教育タンデムやスクール入校について、気になることがあればお気軽にご相談ください。</p>
+          <!-- 問い合わせボタン（押すとフォームを表示） -->
           <div class="actions" style="justify-content: center">
-            <a
-              class="button white"
-              href="mailto:CONTACT_EMAIL_HERE?subject=FUJIYAMA%20PG%20お問い合わせ"
-              >メールで問い合わせる</a
-            >
+            <button type="button" class="button white" id="cf-toggle-btn">お問い合わせフォームを開く</button>
           </div>
-          <p class="note" style="margin-top: 22px">
-            ※公開前にメールアドレス・予約方法を設定してください。現在のボタンは仮設定です。
-          </p>
+
+          <!-- お問い合わせフォーム -->
+          <div class="contact-form-wrap" id="cf-wrap" hidden>
+            <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+              <!-- Web3Forms 設定 -->
+              <input type="hidden" name="access_key" value="67b7363a-1c1b-45f6-9d70-b34612ee8526" />
+              <input type="hidden" name="subject" value="【FUJIYAMA PG】お問い合わせフォームより" />
+              <input type="hidden" name="from_name" value="FUJIYAMA PG ホームページ" />
+              <!-- スパム対策（人には見えない項目） -->
+              <input type="checkbox" name="botcheck" style="display: none" />
+
+              <div class="cf-row">
+                <div class="cf-field">
+                  <label for="cf-name">お名前 <span class="cf-req">必須</span></label>
+                  <input type="text" id="cf-name" name="お名前" required placeholder="山田 太郎" />
+                </div>
+                <div class="cf-field">
+                  <label for="cf-phone">電話番号 <span class="cf-req">必須</span></label>
+                  <input type="tel" id="cf-phone" name="電話番号" required placeholder="090-1234-5678" />
+                </div>
+              </div>
+
+              <div class="cf-field">
+                <label for="cf-email">メールアドレス <span class="cf-req">必須</span></label>
+                <input type="email" id="cf-email" name="Email" required placeholder="example@mail.com" />
+              </div>
+
+              <div class="cf-field">
+                <label>ご希望の連絡方法 <span class="cf-req">必須</span></label>
+                <div class="cf-radio-row">
+                  <label class="cf-radio"><input type="radio" name="ご希望の連絡方法" value="電話" required /> 電話</label>
+                  <label class="cf-radio"><input type="radio" name="ご希望の連絡方法" value="メール" required /> メール</label>
+                </div>
+              </div>
+
+              <div class="cf-row">
+                <div class="cf-field">
+                  <label for="cf-program">お問い合わせの種類</label>
+                  <select id="cf-program" name="お問い合わせの種類">
+                    <option value="未定・相談したい">未定・相談したい</option>
+                    <option value="教育タンデム">教育タンデム</option>
+                    <option value="スクール講習（入校）">スクール講習（入校）</option>
+                    <option value="オンライン講習">オンライン講習</option>
+                    <option value="イベント">イベント</option>
+                    <option value="その他">その他</option>
+                  </select>
+                </div>
+                <div class="cf-field">
+                  <label for="cf-date">希望日時（任意）</label>
+                  <input type="text" id="cf-date" name="希望日時" placeholder="例：5月上旬の週末" />
+                </div>
+              </div>
+
+              <div class="cf-field">
+                <label for="cf-message">お問い合わせ内容 <span class="cf-req">必須</span></label>
+                <textarea id="cf-message" name="お問い合わせ内容" rows="5" required placeholder="参加人数、体重、飛行経験、ご質問などをご記入ください"></textarea>
+              </div>
+
+              <button type="submit" class="button cf-submit" id="cf-submit">送信する</button>
+              <button type="button" class="button cf-close" id="cf-close-btn">閉じる</button>
+
+              <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
       </section>
     </main>
