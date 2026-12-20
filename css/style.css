@@ -382,3 +382,118 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== お問い合わせフォーム ===== */
+button.button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+button.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+.contact-form-wrap {
+  max-width: 720px;
+  margin: 30px auto 0;
+  scroll-margin-top: 100px;
+}
+.contact-form {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: left;
+  box-shadow: 0 16px 40px #001b3b30;
+}
+.cf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cf-field {
+  margin-bottom: 18px;
+}
+.cf-field > label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.cf-req {
+  display: inline-block;
+  background: var(--orange);
+  color: #102945;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 10px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.cf-field input[type="text"],
+.cf-field input[type="tel"],
+.cf-field input[type="email"],
+.cf-field select,
+.cf-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #c9dceb;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #fff;
+}
+.cf-field textarea {
+  resize: vertical;
+}
+.cf-field input:focus,
+.cf-field select:focus,
+.cf-field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #078bd133;
+}
+.cf-radio-row {
+  display: flex;
+  gap: 24px;
+}
+.cf-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.cf-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+.cf-close {
+  width: 100%;
+  margin-top: 10px;
+  background: #eef3f8;
+  color: var(--navy);
+}
+.cf-status {
+  margin: 14px 0 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--navy);
+}
+.cf-status:empty {
+  display: none;
+}
+@media (max-width: 780px) {
+  .contact-form {
+    padding: 24px 18px;
+  }
+  .cf-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
