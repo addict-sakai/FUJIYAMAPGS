@@ -505,7 +505,7 @@ button.button:disabled {
   font-size: 14px;
 }
 /* スケジュール表示中は他のセクションを隠す */
-main.is-schedule > section:not(#schedule) {
+main.is-schedule > section:not(.schedule-view) {
   display: none;
 }
 .schedule-view {
