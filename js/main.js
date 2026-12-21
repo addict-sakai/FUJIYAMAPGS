@@ -69,3 +69,35 @@ if (cfToggle && cfWrap && cfForm && !cfForm.dataset.cfBound) {
     }
   });
 }
+
+// ===== スケジュール（お知らせ・カレンダー）の表示 =====
+const mainEl = document.getElementById("top"),
+  scheduleView = document.getElementById("schedule"),
+  scheduleOpenBtns = document.querySelectorAll(".schedule-open-btn");
+
+function closeSchedule() {
+  if (!scheduleView || scheduleView.hidden) return;
+  scheduleView.hidden = true;
+  mainEl.classList.remove("is-schedule");
+}
+
+if (mainEl && scheduleView && scheduleOpenBtns.length) {
+  // 「開催予定のイベント」「スクールからのお知らせ」のスケジュールボタン
+  scheduleOpenBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // 押したボタンに合わせてカレンダーを切り替える
+      const gcal = document.getElementById("gcal-frame");
+      if (gcal && btn.dataset.calendar && gcal.getAttribute("src") !== btn.dataset.calendar) {
+        gcal.setAttribute("src", btn.dataset.calendar);
+      }
+      mainEl.classList.add("is-schedule");
+      scheduleView.hidden = false;
+      window.scrollTo({ top: 0 });
+    });
+  });
+
+  // メニューやロゴのリンクを押したときは通常表示に戻してから移動する
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", closeSchedule);
+  });
+}
