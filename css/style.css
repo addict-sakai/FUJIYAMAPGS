@@ -533,6 +533,21 @@ main.is-schedule > section:not(.schedule-view) {
   padding: 0;
   list-style: none;
 }
+/* 6件以上あるときは5件分の高さで止めてスクロール（高さはJSで設定） */
+.news-list.is-scroll {
+  overflow-y: auto;
+  padding-right: 8px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b9d3e6 transparent;
+}
+.news-list.is-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.news-list.is-scroll::-webkit-scrollbar-thumb {
+  background: #b9d3e6;
+  border-radius: 3px;
+}
 .news-list li {
   display: flex;
   gap: 20px;
