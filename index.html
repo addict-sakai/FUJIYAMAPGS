@@ -176,13 +176,17 @@
               <div class="event-date">COMING SOON</div>
               <h3>開催予定のイベント</h3>
               <p>日程・参加条件などが決まり次第、こちらでお知らせします。</p>
-              <div class="event-note">現在、掲載準備中です。</div>
+              <!-- data-calendar：このボタンで表示するカレンダー（開催予定のイベント＋祝日） -->
+              <button type="button" class="button event-btn schedule-open-btn"
+                data-calendar="https://calendar.google.com/calendar/embed?src=96fa687e220bdca8e86225464a598b75c906ce9d5c9cc89fae03cfa3ff5385c1%40group.calendar.google.com&src=ja.japanese%23holiday%40group.v.calendar.google.com&color=%23078bd1&color=%23d23b3b&ctz=Asia%2FTokyo&hl=ja&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0">開催予定</button>
             </article>
             <article class="event-box">
               <div class="event-date">SCHOOL NEWS</div>
               <h3>スクールからのお知らせ</h3>
               <p>講習予定や運営に関する最新情報を掲載します。</p>
-              <div class="event-note">最新情報を準備中です。</div>
+              <!-- data-calendar：このボタンで表示するカレンダー（スクールからのお知らせ＋祝日） -->
+              <button type="button" class="button event-btn schedule-open-btn"
+                data-calendar="https://calendar.google.com/calendar/embed?src=64ac02211d129bbab6a0274f34065c434be25657ccddbe3f98a258efc1dee20e%40group.calendar.google.com&src=ja.japanese%23holiday%40group.v.calendar.google.com&color=%23078bd1&color=%23d23b3b&ctz=Asia%2FTokyo&hl=ja&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0">お知らせ</button>
             </article>
             <article class="event-box">
               <div class="event-date">EVENT ARCHIVE</div>
@@ -190,6 +194,35 @@
               <p>イベント当日の写真や活動の様子を紹介します。</p>
               <div class="event-note">公開後に更新予定です。</div>
             </article>
+          </div>
+        </div>
+      </section>
+      <!-- ===== スケジュール（「スケジュール」ボタンで表示） ===== -->
+      <section class="section light scroll schedule-view" id="schedule" hidden>
+        <div class="container">
+          <div class="center">
+            <div class="section-label">SCHEDULE</div>
+            <h2>スケジュール</h2>
+            <p class="lead">開催イベントや講習の予定をお知らせします。</p>
+          </div>
+
+          <!-- お知らせ欄（新しいものを上に追加） -->
+          <div class="news-box">
+            <h3>お知らせ</h3>
+            <ul class="news-list">
+              <li>
+                <time datetime="2026-12-21">2026.12.21</time>
+                <span>ホームページを公開しました。</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Googleカレンダー（押したボタンの data-calendar のカレンダーを表示） -->
+          <div class="gcal-wrap">
+            <iframe id="gcal-frame"
+              src="https://calendar.google.com/calendar/embed?src=96fa687e220bdca8e86225464a598b75c906ce9d5c9cc89fae03cfa3ff5385c1%40group.calendar.google.com&src=ja.japanese%23holiday%40group.v.calendar.google.com&color=%23078bd1&color=%23d23b3b&ctz=Asia%2FTokyo&hl=ja&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0"
+              title="FUJIYAMA PGS スケジュール" loading="lazy" frameborder="0" scrolling="no"></iframe>
+            <div class="gcal-mask-top" aria-hidden="true"></div>
           </div>
         </div>
       </section>
