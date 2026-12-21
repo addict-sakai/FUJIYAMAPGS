@@ -90,6 +90,7 @@ if (mainEl && scheduleViews.length && scheduleOpenBtns.length) {
       scheduleViews.forEach((v) => (v.hidden = v !== target));
       mainEl.classList.add("is-schedule");
       window.scrollTo({ top: 0 });
+      target.querySelectorAll(".news-list").forEach(fitNewsList);
     });
   });
 
@@ -98,6 +99,25 @@ if (mainEl && scheduleViews.length && scheduleOpenBtns.length) {
     a.addEventListener("click", closeSchedule);
   });
 }
+
+// ===== お知らせ欄の表示行数（5件まで表示し、それ以上はスクロール） =====
+const NEWS_VISIBLE_ROWS = 5;
+
+function fitNewsList(list) {
+  const rows = list.children;
+  list.style.maxHeight = "";
+  list.classList.remove("is-scroll");
+  if (rows.length <= NEWS_VISIBLE_ROWS || !list.offsetParent) return; // 非表示中は表示したときに計算
+  let h = 0;
+  for (let i = 0; i < NEWS_VISIBLE_ROWS; i++) h += rows[i].getBoundingClientRect().height;
+  list.style.maxHeight = Math.ceil(h) + "px";
+  list.classList.add("is-scroll");
+  list.scrollTop = 0;
+}
+
+window.addEventListener("resize", () => {
+  document.querySelectorAll(".news-list").forEach(fitNewsList);
+});
 
 // ===== お知らせ欄（Googleスプレッドシートから読み込み） =====
 // data-sheet に公開CSVのURLがあるお知らせ欄だけ読み込む
@@ -156,6 +176,7 @@ document.querySelectorAll(".news-list[data-sheet]").forEach((list) => {
         li.append(time, span);
         list.appendChild(li);
       });
+      fitNewsList(list);
     })
     .catch((err) => console.error("お知らせの読み込みエラー:", err));
 });
