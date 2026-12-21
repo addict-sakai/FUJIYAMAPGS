@@ -70,28 +70,25 @@ if (cfToggle && cfWrap && cfForm && !cfForm.dataset.cfBound) {
   });
 }
 
-// ===== スケジュール（お知らせ・カレンダー）の表示 =====
+// ===== スケジュール・お知らせ（お知らせ欄・カレンダー）の表示 =====
+// 「開催予定」→ #schedule-event、「お知らせ」→ #schedule-news を表示する
 const mainEl = document.getElementById("top"),
-  scheduleView = document.getElementById("schedule"),
+  scheduleViews = document.querySelectorAll(".schedule-view"),
   scheduleOpenBtns = document.querySelectorAll(".schedule-open-btn");
 
 function closeSchedule() {
-  if (!scheduleView || scheduleView.hidden) return;
-  scheduleView.hidden = true;
+  if (!mainEl.classList.contains("is-schedule")) return;
+  scheduleViews.forEach((v) => (v.hidden = true));
   mainEl.classList.remove("is-schedule");
 }
 
-if (mainEl && scheduleView && scheduleOpenBtns.length) {
-  // 「開催予定のイベント」「スクールからのお知らせ」のスケジュールボタン
+if (mainEl && scheduleViews.length && scheduleOpenBtns.length) {
   scheduleOpenBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      // 押したボタンに合わせてカレンダーを切り替える
-      const gcal = document.getElementById("gcal-frame");
-      if (gcal && btn.dataset.calendar && gcal.getAttribute("src") !== btn.dataset.calendar) {
-        gcal.setAttribute("src", btn.dataset.calendar);
-      }
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      scheduleViews.forEach((v) => (v.hidden = v !== target));
       mainEl.classList.add("is-schedule");
-      scheduleView.hidden = false;
       window.scrollTo({ top: 0 });
     });
   });
@@ -101,3 +98,64 @@ if (mainEl && scheduleView && scheduleOpenBtns.length) {
     a.addEventListener("click", closeSchedule);
   });
 }
+
+// ===== お知らせ欄（Googleスプレッドシートから読み込み） =====
+// data-sheet に公開CSVのURLがあるお知らせ欄だけ読み込む
+// シートは A列：日付（2026/12/21）、B列：内容。1行目は見出し。
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function toIsoDate(v) {
+  const m = String(v).trim().match(/^(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})/);
+  return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : "";
+}
+
+document.querySelectorAll(".news-list[data-sheet]").forEach((list) => {
+  fetch(list.dataset.sheet)
+    .then((res) => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    })
+    .then((text) => {
+      const items = parseCsv(text)
+        .slice(1) // 1行目（見出し）は飛ばす
+        .map((r) => ({ date: toIsoDate(r[0] || ""), text: (r[1] || "").trim() }))
+        .filter((x) => x.date && x.text)
+        .sort((a, b) => b.date.localeCompare(a.date)); // 新しい順
+
+      list.innerHTML = "";
+      if (!items.length) {
+        const li = document.createElement("li");
+        li.textContent = "現在お知らせはありません。";
+        list.appendChild(li);
+        return;
+      }
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        const time = document.createElement("time");
+        time.dateTime = item.date;
+        time.textContent = item.date.replace(/-/g, ".");
+        const span = document.createElement("span");
+        span.textContent = item.text;
+        span.style.whiteSpace = "pre-line"; // セル内の改行をそのまま表示
+        li.append(time, span);
+        list.appendChild(li);
+      });
+    })
+    .catch((err) => console.error("お知らせの読み込みエラー:", err));
+});
