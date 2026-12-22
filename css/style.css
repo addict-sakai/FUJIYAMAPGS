@@ -533,18 +533,19 @@ main.is-schedule > section:not(.schedule-view) {
   padding: 0;
   list-style: none;
 }
-/* 6件以上あるときは5件分の高さで止めてスクロール（高さはJSで設定） */
-.news-list.is-scroll {
+/* 画面の高さの60%を超えたら、お知らせ欄の中でスクロール */
+.news-list {
+  max-height: 60vh;
   overflow-y: auto;
   padding-right: 8px;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #b9d3e6 transparent;
 }
-.news-list.is-scroll::-webkit-scrollbar {
+.news-list::-webkit-scrollbar {
   width: 6px;
 }
-.news-list.is-scroll::-webkit-scrollbar-thumb {
+.news-list::-webkit-scrollbar-thumb {
   background: #b9d3e6;
   border-radius: 3px;
 }
@@ -603,4 +604,31 @@ main.is-schedule > section:not(.schedule-view) {
   .gcal-wrap {
     aspect-ratio: 3 / 4;
   }
+}
+
+/* ===== 右下に常時表示するお問い合わせボタン ===== */
+.contact-float {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #102945;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+.contact-float:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+/* ボタンがフッターの文字に重ならないための余白 */
+footer.has-float {
+  padding-bottom: 96px;
 }
