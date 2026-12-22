@@ -129,7 +129,7 @@ function toIsoDate(v) {
 }
 
 document.querySelectorAll(".news-list[data-sheet]").forEach((list) => {
-  fetch(list.dataset.sheet)
+  fetch(list.dataset.sheet, { cache: "no-store" }) // 常に最新の内容を読み込む
     .then((res) => {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.text();
