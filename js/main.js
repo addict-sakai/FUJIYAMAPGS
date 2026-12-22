@@ -70,8 +70,8 @@ if (cfToggle && cfWrap && cfForm && !cfForm.dataset.cfBound) {
   });
 }
 
-// ===== スケジュール・お知らせ（お知らせ欄・カレンダー）の表示 =====
-// 「開催予定」→ #schedule-event、「お知らせ」→ #schedule-news を表示する
+// ===== スケジュール・お知らせの表示 =====
+// 「開催予定」→ #schedule-event（カレンダー）、「お知らせ」→ #schedule-news（お知らせ欄）を表示する
 const mainEl = document.getElementById("top"),
   scheduleViews = document.querySelectorAll(".schedule-view"),
   scheduleOpenBtns = document.querySelectorAll(".schedule-open-btn");
@@ -90,7 +90,7 @@ if (mainEl && scheduleViews.length && scheduleOpenBtns.length) {
       scheduleViews.forEach((v) => (v.hidden = v !== target));
       mainEl.classList.add("is-schedule");
       window.scrollTo({ top: 0 });
-      target.querySelectorAll(".news-list").forEach(fitNewsList);
+      target.querySelectorAll(".news-list").forEach((list) => (list.scrollTop = 0));
     });
   });
 
@@ -100,28 +100,11 @@ if (mainEl && scheduleViews.length && scheduleOpenBtns.length) {
   });
 }
 
-// ===== お知らせ欄の表示行数（5件まで表示し、それ以上はスクロール） =====
-const NEWS_VISIBLE_ROWS = 5;
-
-function fitNewsList(list) {
-  const rows = list.children;
-  list.style.maxHeight = "";
-  list.classList.remove("is-scroll");
-  if (rows.length <= NEWS_VISIBLE_ROWS || !list.offsetParent) return; // 非表示中は表示したときに計算
-  let h = 0;
-  for (let i = 0; i < NEWS_VISIBLE_ROWS; i++) h += rows[i].getBoundingClientRect().height;
-  list.style.maxHeight = Math.ceil(h) + "px";
-  list.classList.add("is-scroll");
-  list.scrollTop = 0;
-}
-
-window.addEventListener("resize", () => {
-  document.querySelectorAll(".news-list").forEach(fitNewsList);
-});
-
 // ===== お知らせ欄（Googleスプレッドシートから読み込み） =====
 // data-sheet に公開CSVのURLがあるお知らせ欄だけ読み込む
 // シートは A列：日付（2026/12/21）、B列：内容。1行目は見出し。
+const NEWS_MAX = 30; // 表示する最大件数（新しい順）
+
 function parseCsv(text) {
   const rows = [];
   let row = [], cell = "", q = false;
@@ -156,7 +139,8 @@ document.querySelectorAll(".news-list[data-sheet]").forEach((list) => {
         .slice(1) // 1行目（見出し）は飛ばす
         .map((r) => ({ date: toIsoDate(r[0] || ""), text: (r[1] || "").trim() }))
         .filter((x) => x.date && x.text)
-        .sort((a, b) => b.date.localeCompare(a.date)); // 新しい順
+        .sort((a, b) => b.date.localeCompare(a.date)) // 新しい順
+        .slice(0, NEWS_MAX);
 
       list.innerHTML = "";
       if (!items.length) {
@@ -176,7 +160,6 @@ document.querySelectorAll(".news-list[data-sheet]").forEach((list) => {
         li.append(time, span);
         list.appendChild(li);
       });
-      fitNewsList(list);
     })
     .catch((err) => console.error("お知らせの読み込みエラー:", err));
 });
