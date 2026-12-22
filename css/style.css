@@ -583,14 +583,14 @@ main.is-schedule > section:not(.schedule-view) {
   height: calc(100% + 46px);
   border: 0;
 }
-/* 右上のボタン類（印刷・フィードバック・表示切替）を覆って隠す */
+/* 右上のフィードバックボタンだけを覆って隠す（年月の表示にかからない幅にする） */
 .gcal-mask-top {
   position: absolute;
   top: 0;
   right: 0;
-  width: 190px;
-  height: 46px;
-  background: #fff;
+  width: 56px;
+  height: 54px;
+  background: #f0f3f8;
   z-index: 1;
 }
 @media (max-width: 780px) {
@@ -603,6 +603,13 @@ main.is-schedule > section:not(.schedule-view) {
   }
   .gcal-wrap {
     aspect-ratio: 3 / 4;
+  }
+  .gcal-wrap iframe {
+    height: calc(100% + 28px);
+  }
+  .gcal-mask-top {
+    width: 40px;
+    height: 37px;
   }
 }
 
