@@ -153,25 +153,13 @@
           </div>
         </div>
       </section>
-      <!-- ===== 開催予定のイベント（ボタンで表示） ===== -->
+      <!-- ===== スクール予定：カレンダーのみ（「開催予定」ボタンで表示） ===== -->
       <section class="section light scroll schedule-view" id="schedule-event" hidden>
         <div class="container">
           <div class="center">
             <div class="section-label">SCHEDULE</div>
             <h2>スケジュール</h2>
             <p class="lead">開催イベントや講習の予定をお知らせします。</p>
-          </div>
-
-          <!-- お知らせ欄（スプレッドシートから読み込み。読み込めないときは下の1件を表示） -->
-          <div class="news-box">
-            <h3>お知らせ</h3>
-            <!-- data-sheet：お知らせを読み込むスプレッドシート（イベント用シートの公開CSV） -->
-            <ul class="news-list" data-sheet="https://docs.google.com/spreadsheets/d/e/2PACX-1vRjdDPKCrDh6q1KWrVb-6GmmaMbJ9lhN3zmxhfDwsdmP24w876E_f0WDrgXbtvEtRs6C6qlTKsBHFmJ/pub?gid=0&amp;single=true&amp;output=csv">
-              <li>
-                <time datetime="2026-12-21">2026.12.21</time>
-                <span>ホームページを公開しました。</span>
-              </li>
-            </ul>
           </div>
 
           <!-- Googleカレンダー（開催予定のイベント＋祝日） -->
@@ -183,7 +171,7 @@
           </div>
         </div>
       </section>
-      <!-- ===== スクールからのお知らせ（ボタンで表示） ===== -->
+      <!-- ===== スクールNEWS：お知らせ欄のみ（「お知らせ」ボタンで表示） ===== -->
       <section class="section light scroll schedule-view" id="schedule-news" hidden>
         <div class="container">
           <div class="center">
@@ -202,14 +190,6 @@
                 <span>ホームページを公開しました。</span>
               </li>
             </ul>
-          </div>
-
-          <!-- Googleカレンダー（スクールからのお知らせ＋祝日） -->
-          <div class="gcal-wrap">
-            <iframe
-              src="https://calendar.google.com/calendar/embed?src=64ac02211d129bbab6a0274f34065c434be25657ccddbe3f98a258efc1dee20e%40group.calendar.google.com&src=ja.japanese%23holiday%40group.v.calendar.google.com&color=%23078bd1&color=%23d23b3b&ctz=Asia%2FTokyo&hl=ja&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0"
-              title="FUJIYAMA PGS スクールからのお知らせ" loading="lazy" frameborder="0" scrolling="no"></iframe>
-            <div class="gcal-mask-top" aria-hidden="true"></div>
           </div>
         </div>
       </section>
@@ -391,11 +371,18 @@
         </div>
       </section>
     </main>
-    <footer>
+    <footer class="has-float">
       <div>FUJIYAMA PARAGLIDING SCHOOL</div>
       <div>JHF公認スクール</div>
       <div style="opacity: 0.7; margin-top: 14px">© FUJIYAMA PARAGLIDING SCHOOL. All rights reserved.</div>
     </footer>
+    <!-- 右下に常時表示するお問い合わせボタン（メニューの「お問い合わせ」と同じ動き） -->
+    <a class="contact-float" id="contact-float" href="#contact"
+      ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m2 6 10 7L22 6" /></svg
+      >お問い合わせ</a
+    >
     <script src="js/main.js"></script>
   </body>
 </html>
